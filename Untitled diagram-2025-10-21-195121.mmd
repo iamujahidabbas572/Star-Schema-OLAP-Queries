@@ -1,0 +1,57 @@
+erDiagram
+
+    sales_fact {
+        INT sale_id PK
+        INT product_id FK
+        INT customer_id FK
+        INT time_id FK
+        INT store_id FK
+        INT payment_id FK
+        INT quantity
+        DECIMAL sales_amount
+    }
+
+    product_dim {
+        INT product_id PK
+        VARCHAR product_name
+        VARCHAR category
+        VARCHAR brand
+        DECIMAL price
+    }
+
+    customer_dim {
+        INT customer_id PK
+        VARCHAR customer_name
+        VARCHAR email
+        VARCHAR country
+        VARCHAR city
+    }
+
+    time_dim {
+        INT time_id PK
+        DATE date
+        INT month
+        INT quarter
+        INT year
+        VARCHAR day_name
+    }
+
+    store_dim {
+        INT store_id PK
+        VARCHAR store_name
+        VARCHAR city
+        VARCHAR region
+        VARCHAR store_type
+    }
+
+    payment_dim {
+        INT payment_id PK
+        VARCHAR payment_type
+        VARCHAR provider
+    }
+
+    sales_fact ||--o{ product_dim : "FK product_id"
+    sales_fact ||--o{ customer_dim : "FK customer_id"
+    sales_fact ||--o{ time_dim : "FK time_id"
+    sales_fact ||--o{ store_dim : "FK store_id"
+    sales_fact ||--o{ payment_dim : "FK payment_id"
